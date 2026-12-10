@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Realidade aumentada</title>
+  <link rel="stylesheet" href="estilo.css?v=2">
+</head>
+<body>
+  <!-- Saída do Camera Kit. Os toques nela vão para a lente. -->
+  <canvas id="ar"></canvas>
+
+  <section id="inicio" class="inicio">
+    <div class="caixa">
+      <h1 id="titulo">Realidade aumentada</h1>
+      <p class="sub">Aponte a câmera traseira para a carta depois de abrir.</p>
+      <button id="comecar" type="button">Abrir a câmera</button>
+      <p class="nota">No iPhone use o Safari; no Android, o Chrome. Permita o acesso à câmera quando o navegador pedir.</p>
+    </div>
+  </section>
+
+  <div id="status" class="status" hidden></div>
+
+  <nav id="lentes" class="lentes" hidden aria-label="Escolher lente"></nav>
+
+  <div id="aviso" class="aviso" role="alert" hidden>
+    <p class="texto"></p>
+    <p class="detalhe"></p>
+    <div class="botoes">
+      <button type="button" id="aviso-fechar">Fechar</button>
+      <button type="button" id="aviso-recarregar">Recarregar</button>
+    </div>
+  </div>
+
+  <pre id="registro" class="registro" hidden></pre>
+
+  <!-- Ao trocar o app.js, aumente o número do v= para o celular não usar a versão antiga -->
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>

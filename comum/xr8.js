@@ -45,10 +45,20 @@ export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
   // o motor procura THREE no window
   window.THREE = { ...THREE }
 
+  // A câmera do celular entrega imagem 4:3. Encher a tela alta do celular corta as laterais e
+  // parece zoom; por isso a área da câmera fica em 3:4, centralizada, com faixas pretas.
+  // ?tela=cheia volta a ocupar a tela toda.
   function ajustarCanvas() {
     const r = Math.min(window.devicePixelRatio || 1, 2)
-    canvas.width = Math.round(window.innerWidth * r)
-    canvas.height = Math.round(window.innerHeight * r)
+    let w = window.innerWidth, h = window.innerHeight
+    if (parametros.get('tela') !== 'cheia') {
+      const prop = w < h ? 3 / 4 : 4 / 3
+      if (w / h < prop) h = w / prop
+      else w = h * prop
+    }
+    Object.assign(canvas.style, { right: 'auto', bottom: 'auto', width: w + 'px', height: h + 'px', left: (window.innerWidth - w) / 2 + 'px', top: (window.innerHeight - h) / 2 + 'px' })
+    canvas.width = Math.round(w * r)
+    canvas.height = Math.round(h * r)
   }
 
   botao.addEventListener('click', async () => {

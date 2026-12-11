@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Quadro Gato</title>
+  <link rel="stylesheet" href="../comum/xr.css?v=1">
+  <script type="importmap">{"imports":{"three":"../vendor/three/three.module.js","three/addons/renderers/CSS3DRenderer.js":"../vendor/three/CSS3DRenderer.js"}}</script>
+</head>
+<body>
+  <div id="palco"></div>
+  <section id="inicio" class="inicio">
+    <div class="caixa">
+      <h1>Quadro Gato</h1>
+      <p class="sub">Aponte a câmera traseira para o quadro do gato.</p>
+      <button id="comecar" type="button">Abrir a câmera</button>
+      <p class="nota">No iPhone use o Safari; no Android, o Chrome. Permita o acesso à câmera quando o navegador pedir.</p>
+    </div>
+  </section>
+  <div id="dica" class="dica" hidden>Aponte a câmera para o quadro</div>
+  <script type="module" src="cena.js?v=1"></script>
+</body>
+</html>

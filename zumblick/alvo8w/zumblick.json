@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/zumblick_luminance.jpg",
+  "metadata": null,
+  "name": "zumblick",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 1,
+    "width": 598,
+    "height": 797,
+    "isRotated": true,
+    "originalWidth": 598,
+    "originalHeight": 800
+  },
+  "resources": {
+    "originalImage": "zumblick_original.jpg",
+    "croppedImage": "zumblick_cropped.jpg",
+    "thumbnailImage": "zumblick_thumbnail.jpg",
+    "luminanceImage": "zumblick_luminance.jpg"
+  },
+  "created": 1797012907124,
+  "updated": 1797012907124
+}

@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/gato_luminance.png",
+  "metadata": null,
+  "name": "gato",
+  "type": "PLANAR",
+  "properties": {
+    "left": 125,
+    "top": 0,
+    "width": 750,
+    "height": 1000,
+    "isRotated": false,
+    "originalWidth": 1000,
+    "originalHeight": 1000
+  },
+  "resources": {
+    "originalImage": "gato_original.png",
+    "croppedImage": "gato_cropped.png",
+    "thumbnailImage": "gato_thumbnail.png",
+    "luminanceImage": "gato_luminance.png"
+  },
+  "created": 1797012906955,
+  "updated": 1797012906955
+}

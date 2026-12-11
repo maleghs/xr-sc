@@ -90,8 +90,10 @@ function problemaDoAmbiente() {
 // ---------- câmera ----------
 
 function cameraDaLente(lente) {
-  // 1 = lente feita para a câmera frontal; o resto usa a traseira
-  return lente && lente.cameraFacingPreference === 1 ? 'user' : 'environment'
+  // Todas as lentes do projeto usam a câmera traseira (marcador ou céu).
+  // As lentes vêm marcadas como "frontal" do Lens Studio, por isso a
+  // preferência da lente é ignorada. Para forçar a frontal: ?camera=frontal
+  return parametros.get('camera') === 'frontal' ? 'user' : 'environment'
 }
 
 async function abrirCamera(tipo) {

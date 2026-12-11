@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/catarina_luminance.jpg",
+  "metadata": null,
+  "name": "catarina",
+  "type": "PLANAR",
+  "properties": {
+    "left": 256,
+    "top": 0,
+    "width": 1536,
+    "height": 2048,
+    "isRotated": false,
+    "originalWidth": 2048,
+    "originalHeight": 2048
+  },
+  "resources": {
+    "originalImage": "catarina_original.jpg",
+    "croppedImage": "catarina_cropped.jpg",
+    "thumbnailImage": "catarina_thumbnail.jpg",
+    "luminanceImage": "catarina_luminance.jpg"
+  },
+  "created": 1797016544061,
+  "updated": 1797016544061
+}

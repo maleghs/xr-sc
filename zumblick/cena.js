@@ -2,7 +2,7 @@
 // profundidades diferentes (parallax), com animações sutis de respiração e cabeça.
 // Posições e animações vêm do projeto do Lens Studio (Zumblick_Janela_Parallax_v1),
 // em unidades do Lens Studio (altura do quadro = 20). Aqui 1 = largura do quadro.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=2'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=3'
 
 const LARG = 800 * 20 / 598          // largura do quadro em unidades do Lens Studio
 const K = 1 / LARG

@@ -45,13 +45,12 @@ export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
   // o motor procura THREE no window
   window.THREE = { ...THREE }
 
-  // A câmera do celular entrega imagem 4:3. Encher a tela alta do celular corta as laterais e
-  // parece zoom; por isso a área da câmera fica em 3:4, centralizada, com faixas pretas.
-  // ?tela=cheia volta a ocupar a tela toda.
+  // Padrão: tela cheia (a imagem 4:3 da câmera é cortada nas laterais, como no Snapchat/Instagram).
+  // ?tela=34 mostra a imagem inteira da câmera em 3:4, com faixas pretas.
   function ajustarCanvas() {
     const r = Math.min(window.devicePixelRatio || 1, 2)
     let w = window.innerWidth, h = window.innerHeight
-    if (parametros.get('tela') !== 'cheia') {
+    if (parametros.get('tela') === '34') {
       const prop = w < h ? 3 / 4 : 4 / 3
       if (w / h < prop) h = w / prop
       else w = h * prop

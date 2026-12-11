@@ -1,6 +1,6 @@
 // Quadro Gato (Robert): fundo vermelho cobre o quadro e o gato animado (GIF em folha de quadros) aparece por cima.
 // Unidade: 1 = largura do quadro impresso.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr.js'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr.js?v=2'
 
 const COLS = 3, LINHAS = 3, QUADROS = 9, MS_POR_QUADRO = 130
 const LARG_GATO = 1.236, ALT_GATO = LARG_GATO * 494 / 512

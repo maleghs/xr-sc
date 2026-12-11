@@ -2,7 +2,7 @@
 // profundidades diferentes (parallax), com animações sutis de respiração e cabeça.
 // Posições e animações vêm do projeto do Lens Studio (Zumblick_Janela_Parallax_v1),
 // em unidades do Lens Studio (altura do quadro = 20). Aqui 1 = largura do quadro.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr.js'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr.js?v=2'
 
 const LARG = 800 * 20 / 598          // largura do quadro em unidades do Lens Studio
 const K = 1 / LARG
@@ -29,6 +29,23 @@ const PERSONAGENS = [
 ]
 
 const malhas = {}
+// Recorte pela moldura: quatro planos que passam pela câmera e pelas bordas do quadro.
+// Faz o mesmo papel do oclusor, sem depender do buffer de profundidade do celular.
+const planos = [new THREE.Plane(), new THREE.Plane(), new THREE.Plane(), new THREE.Plane()]
+const _inv = new THREE.Matrix4(), _cam = new THREE.Vector3(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _dentro = new THREE.Vector3()
+const CANTOS = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, y]) => new THREE.Vector3(x * MEIA_L * K, y * MEIA_A * K, 0))
+function atualizarRecorte(grupo, camera) {
+  camera.updateMatrixWorld()
+  _inv.copy(grupo.matrixWorld).invert()
+  _cam.setFromMatrixPosition(camera.matrixWorld).applyMatrix4(_inv)   // câmera no espaço do quadro
+  _dentro.copy(_cam).multiplyScalar(-1)                               // ponto atrás do centro da janela
+  for (let i = 0; i < 4; i++) {
+    _a.copy(CANTOS[i]); _b.copy(CANTOS[(i + 1) % 4])
+    const pl = planos[i].setFromCoplanarPoints(_cam, _a, _b)
+    if (pl.distanceToPoint(_dentro) < 0) pl.negate()
+    pl.applyMatrix4(grupo.matrixWorld)
+  }
+}
 const itens = []
 const RAD = Math.PI / 180, DOIS_PI = Math.PI * 2
 
@@ -43,21 +60,28 @@ iniciarXR({
     // 1) moldura vira janela: quatro retângulos que só escrevem profundidade, em volta do quadro
     const oclusor = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true })
     const G = 300
-    ;[[0, MEIA_A + G / 2, 2 * MEIA_L + 2 * G, G], [0, -MEIA_A - G / 2, 2 * MEIA_L + 2 * G, G],
-      [-MEIA_L - G / 2, 0, G, 2 * MEIA_A], [MEIA_L + G / 2, 0, G, 2 * MEIA_A]].forEach(([x, y, w, h]) => {
+    const bordas = new URLSearchParams(location.search).get('oclusor') === '0' ? [] : [[0, MEIA_A + G / 2, 2 * MEIA_L + 2 * G, G], [0, -MEIA_A - G / 2, 2 * MEIA_L + 2 * G, G],
+      [-MEIA_L - G / 2, 0, G, 2 * MEIA_A], [MEIA_L + G / 2, 0, G, 2 * MEIA_A]]
+    bordas.forEach(([x, y, w, h]) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), oclusor)
       colocar(m, [x, y, 0.02, w, h])
       m.renderOrder = -10
       grupo.add(m)
     })
+    if (new URLSearchParams(location.search).has('contorno')) {
+      const g = new THREE.BufferGeometry().setFromPoints(CANTOS.concat([CANTOS[0]]).map((v) => v.clone().setZ(0.01)))
+      const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x00ff00, depthTest: false, transparent: true }))
+      l.renderOrder = 999
+      grupo.add(l)
+    }
     // 2) fundo (com as áreas dos personagens preenchidas)
-    const fundo = plano(textura('./camadas/fundo.png?v=1'))
+    const fundo = plano(textura('./camadas/fundo.png?v=1'), { clippingPlanes: planos, opacity: new URLSearchParams(location.search).has('contorno') ? 0.5 : 1 })
     colocar(fundo, FUNDO)
     fundo.renderOrder = 0
     grupo.add(fundo)
     // 3) personagens, do mais distante para o mais próximo
     ORDEM.forEach((nome, i) => {
-      const m = plano(textura('./camadas/' + nome + '.png?v=1'))
+      const m = plano(textura('./camadas/' + nome + '.png?v=1'), { clippingPlanes: planos })
       colocar(m, CAMADAS[nome])
       m.renderOrder = 1 + i
       grupo.add(m)
@@ -79,7 +103,10 @@ iniciarXR({
       })
     }
   },
-  aCadaQuadro: animar,
+  aCadaQuadro(t, { grupo, camera }) {
+    atualizarRecorte(grupo, camera)
+    animar(t)
+  },
 })
 
 function onda(t, o) {

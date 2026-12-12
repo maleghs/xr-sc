@@ -46,7 +46,7 @@ export function iniciarMulti(lista) {
     canvas.width = Math.round(w * r); canvas.height = Math.round(h * r)
   }
 
-  let ativa = obras[Math.max(0, Math.min(obras.length - 1, parseInt(parametros.get('obra') || '0', 10) || 0))]
+  let ativa = obras[Math.max(0, Math.min(obras.length - 1, parseInt(parametros.get('obra') || document.body.dataset.obra || '0', 10) || 0))]
   let ctx = null, XR8 = null
 
   // estado de rastreamento de cada obra

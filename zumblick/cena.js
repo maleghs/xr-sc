@@ -2,7 +2,7 @@
 // profundidades diferentes (parallax), com animações sutis de respiração e cabeça.
 // Posições e animações vêm do projeto do Lens Studio (Zumblick_Janela_Parallax_v1),
 // em unidades do Lens Studio (altura do quadro = 20). Aqui 1 = largura do quadro.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=3'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=4'
 
 const LARG = 800 * 20 / 598          // largura do quadro em unidades do Lens Studio
 const K = 1 / LARG
@@ -55,6 +55,7 @@ function colocar(m, [x, y, z, w, h]) {
 }
 
 iniciarXR({
+  estabilizarVideo: true,
   alvo: './alvo8w/', nome: 'zumblick', arte: { recorteLarg: 797 / 800, altura: 598 / 800 },
   montar(grupo) {
     // 1) moldura vira janela: quatro retângulos que só escrevem profundidade, em volta do quadro

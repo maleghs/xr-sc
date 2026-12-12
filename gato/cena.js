@@ -1,12 +1,13 @@
 // Quadro Gato (Robert): fundo vermelho cobre o quadro e o gato animado (GIF em folha de quadros) aparece por cima.
 // Unidade: 1 = largura do quadro impresso.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=3'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=4'
 
 const COLS = 3, LINHAS = 3, QUADROS = 9, MS_POR_QUADRO = 130
 const LARG_GATO = 1.236, ALT_GATO = LARG_GATO * 494 / 512
 let folha = null
 
 iniciarXR({
+  estabilizarVideo: true,
   alvo: './alvo8w/', nome: 'gato', arte: { recorteLarg: 0.75, altura: 1 },
   montar(grupo) {
     const fundo = plano(textura('./fundo.png'), { transparent: false })

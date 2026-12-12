@@ -37,7 +37,7 @@ function esperarXR8() {
   return new Promise((ok) => (window.XR8 ? ok(window.XR8) : window.addEventListener('xrloaded', () => ok(window.XR8), { once: true })))
 }
 
-export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
+export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro, estabilizar = {}, estabilizarVideo = false }) {
   const botao = document.getElementById('comecar')
   const inicio = document.getElementById('inicio')
   const dica = document.getElementById('dica')
@@ -99,7 +99,10 @@ export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
       }
 
       // suavização leve por cima do filtro do motor (?suave=1 desliga)
-      const SUAVE = num('suave', 0.35)
+      // estabilizar: { suave, ganho, zona } deixa cada página pedir mais firmeza
+      const SUAVE = num('suave', estabilizar.suave ?? 0.35)
+      const GANHO = num('ganho', estabilizar.ganho ?? 2)
+      const ZONA = num('zona', estabilizar.zona ?? 0)   // tremor abaixo disso é tratado como parado
       const aP = new THREE.Vector3(), aQ = new THREE.Quaternion(), aS = new THREE.Vector3()
       const P = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3()
       let anterior = performance.now()
@@ -110,13 +113,47 @@ export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
         if (primeiro || SUAVE >= 1) { P.copy(aP); Q.copy(aQ); S.copy(aS); primeiro = false }
         else {
           const mov = aP.distanceTo(P) / Math.max(S.x, 1e-6), ang = Q.angleTo(aQ)
-          const fP = 1 - Math.pow(1 - Math.min(1, SUAVE + mov * 2), k60)
-          const fQ = 1 - Math.pow(1 - Math.min(1, SUAVE + ang * 2), k60)
+          const fP = 1 - Math.pow(1 - Math.min(1, SUAVE + Math.max(0, mov - ZONA) * GANHO), k60)
+          const fQ = 1 - Math.pow(1 - Math.min(1, SUAVE + Math.max(0, ang - ZONA) * GANHO), k60)
           P.lerp(aP, fP); Q.slerp(aQ, fQ); S.lerp(aS, fP)
         }
         grupo.matrix.compose(P, Q, S)
         grupo.matrixWorldNeedsUpdate = true
         grupo.visible = true
+      }
+
+      // Estabilidade do vídeo (como no Snapchat): amplia um pouco a imagem e desloca o
+      // quadro inteiro (câmera + AR juntos) contra a tremida da mão, usando a posição do
+      // alvo na tela. Como o AR é desenhado no mesmo canvas, continua alinhado. ?estab=0 desliga.
+      const ESTAB = parametros.has('estab') ? parametros.get('estab') !== '0' : estabilizarVideo
+      const ZOOM = 1.08, FILTRO = 0.1
+      const pT = new THREE.Vector3(), eixo = new THREE.Vector3()
+      let fx = null, fy = 0, fa = 0, ox = 0, oy = 0, oa = 0, tAnt = performance.now()
+      function estabilizarTela() {
+        if (!ESTAB) return
+        const agora = performance.now(), k60 = Math.min(6, (agora - tAnt) / 16.7); tAnt = agora
+        const W = canvas.clientWidth, H = canvas.clientHeight
+        const lim = (ZOOM - 1) / 2 * Math.min(W, H) * 0.8
+        if (visivel) {
+          const cam = ctx.camera; cam.updateMatrixWorld()
+          pT.copy(aP).project(cam)
+          const px = pT.x * W / 2, py = -pT.y * H / 2
+          eixo.set(aS.x * 0.5, 0, 0).applyQuaternion(aQ).add(aP).project(cam)
+          const ang = Math.atan2(-eixo.y * H / 2 - py, eixo.x * W / 2 - px)
+          if (fx === null) { fx = px; fy = py; fa = ang }
+          let da = ang - fa; da = Math.atan2(Math.sin(da), Math.cos(da))
+          const longe = Math.hypot(px - fx, py - fy) > lim * 1.5
+          const f = 1 - Math.pow(1 - (longe ? 0.35 : FILTRO), k60)
+          fx += (px - fx) * f; fy += (py - fy) * f; fa += da * f
+          let dfa = fa - ang; dfa = Math.atan2(Math.sin(dfa), Math.cos(dfa))
+          ox = Math.max(-lim, Math.min(lim, fx - px))
+          oy = Math.max(-lim, Math.min(lim, fy - py))
+          oa = Math.max(-0.035, Math.min(0.035, dfa))
+          canvas.style.transformOrigin = (W / 2 + px) + 'px ' + (H / 2 + py) + 'px'
+        } else {
+          fx = null; const d = Math.pow(0.9, k60); ox *= d; oy *= d; oa *= d
+        }
+        canvas.style.transform = `translate(${ox.toFixed(2)}px, ${oy.toFixed(2)}px) rotate(${oa.toFixed(4)}rad) scale(${ZOOM})`
       }
 
       ajustarCanvas()
@@ -152,6 +189,7 @@ export function iniciarXR({ alvo, nome, arte, montar, aCadaQuadro }) {
             dica.hidden = false
           },
           onUpdate: () => {
+            if (ctx) estabilizarTela()
             if (!visivel || !ctx) return
             seguir()
             grupo.updateMatrixWorld(true)

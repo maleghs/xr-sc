@@ -2,7 +2,7 @@
 // Camadas escalonadas em profundidade atrás da moldura (parallax), com piscar de olhos,
 // cabeça do pássaro virando, ramo balançando, auréola girando devagar e respiração.
 // Unidades das camadas: altura do quadro = 20 (como no Zumblick). Aqui 1 = largura do quadro.
-import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=3'
+import { iniciarXR, THREE, textura, plano } from '../comum/xr8.js?v=4'
 
 const K = 1 / 20
 const MEIA = 10
@@ -49,8 +49,11 @@ function girarEmVolta(px, py, x, y, graus) {
   return [px + (x - px) * c - (y - py) * s, py + (x - px) * s + (y - py) * c]
 }
 
+const OLHOS_TESTE = new URLSearchParams(location.search).has('olhos')
+
 iniciarXR({
   alvo: './alvo8w/', nome: 'catarina', arte: { recorteLarg: 0.75, altura: 1 },
+  estabilizarVideo: true,
   montar(grupo) {
     const oclusor = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: true })
     const G = 300
@@ -80,7 +83,7 @@ iniciarXR({
     grupo.add(paredes)
     ORDEM.forEach((nome, i) => {
       const arq = nome === 'fundo' ? 'fundo.jpg' : nome + '.webp'
-      const m = plano(textura('./camadas/' + arq + '?v=1'), { clippingPlanes: planos })
+      const m = plano(textura('./camadas/' + arq + '?v=2'), { clippingPlanes: planos })
       m.renderOrder = nome === 'fundo' ? -1 : 1 + i
       grupo.add(m)
       malhas[nome] = m
@@ -114,7 +117,7 @@ const onda = (t, p, f = 0) => Math.sin((t / p + f) * Math.PI * 2)
 function animar(t) {
   // piscar: fecha por 0,18 s a cada ~4 s (com uma piscada dupla de vez em quando)
   const ciclo = t % 8.3
-  malhas.olhos_fechados.visible = (ciclo > 3.6 && ciclo < 3.78) || (ciclo > 7.7 && ciclo < 7.86) || (ciclo > 8.05 && ciclo < 8.2)
+  malhas.olhos_fechados.visible = OLHOS_TESTE || (ciclo > 3.6 && ciclo < 3.78) || (ciclo > 7.7 && ciclo < 7.86) || (ciclo > 8.05 && ciclo < 8.2)
 
   // cabeça do pássaro
   let r = t % TOTAL_CABECAS, idx = 0

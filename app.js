@@ -12,7 +12,8 @@ const { CONFIG } = await import('./config.js?t=' + Date.now())
 
 const parametros = new URLSearchParams(location.search)
 const DEBUG = parametros.has('debug')
-const LENTE_INICIAL = parametros.get('lente') || CONFIG.lensId || ''
+const LENTE_PEDIDA = parametros.get('lente') || CONFIG.lensId || ''
+const LENTE_INICIAL = (CONFIG.substituirLentes || {})[LENTE_PEDIDA] || LENTE_PEDIDA
 const GRUPO = parametros.get('grupo') || CONFIG.lensGroupId || ''
 const LIMITE_RESOLUCAO = 1280 // maior lado da imagem renderizada, em pixels
 

@@ -18,6 +18,12 @@ export const CONFIG = {
   // Também dá para escolher pelo endereço: https://seu-site/pasta/?lente=ID_DA_LENTE
   lensId: '',
 
+  // IDs antigos que estão em QR codes já impressos → lente atual do grupo.
+  // Assim o QR continua o mesmo e abre a versão nova da lente.
+  substituirLentes: {
+    '568424af-bf7f-4f8f-8f8b-24b37b639341': '4ec3d69a-de4e-42c7-86e9-fc94c30edd2f', // QR 1: A Terra por Dentro → CARTA MUNDO
+  },
+
   // Nome que aparece na tela inicial.
   titulo: 'XR Santa Catarina',
 }

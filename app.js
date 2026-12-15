@@ -233,6 +233,9 @@ async function buscarLentes() {
       anotar('[lente]', LENTE_INICIAL, descrever(erro))
     }
   }
+  const ordem = CONFIG.ordemLentes || []
+  const pos = (l) => { const i = ordem.indexOf(l.id); return i < 0 ? ordem.length : i }
+  lentes.sort((a, b) => pos(a) - pos(b))
   if (lentes.length === 0) {
     const erro = (resposta.errors || [])[0]
     throw Object.assign(

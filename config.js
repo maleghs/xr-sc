@@ -24,6 +24,17 @@ export const CONFIG = {
     // QR 1 abre direto 'A Terra por Dentro' (568424af…), que bate com o alvo impresso.
   },
 
+  // Ordem do carrossel (igual à prioridade do grupo, da maior para a menor).
+  // Lentes do grupo que não estão aqui aparecem no fim.
+  ordemLentes: [
+    'ce086a64-fa98-43c7-954a-a11f4300c968', // Quadro Gato v1
+    '48b87209-66c7-4160-a2c0-d7949c299ec4', // Santa Catarina
+    '15b88167-79e1-4df7-bfb2-190044e3bc50', // Zumblick II
+    'd89c6f67-7aea-4b3c-8a8e-43d0319caa4c', // SC TURISMO
+    '749fd068-40f1-40ec-885f-fbb5820755e5', // SIE Estrada Boa
+    '568424af-bf7f-4f8f-8f8b-24b37b639341', // A Terra por Dentro
+  ],
+
   // Nome que aparece na tela inicial.
   titulo: 'XR Santa Catarina',
 }

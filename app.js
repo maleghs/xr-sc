@@ -293,7 +293,8 @@ async function iniciarCameraKit() {
   try {
     mostrarStatus('Carregando o motor de AR…')
     if (!cameraKit) {
-      cameraKit = await bootstrapCameraKit(DEBUG ? {apiToken: CONFIG.apiToken, logger: 'console'} : {apiToken: CONFIG.apiToken})
+      const chave = parametros.has('staging') && CONFIG.apiTokenStaging ? CONFIG.apiTokenStaging : CONFIG.apiToken
+      cameraKit = await bootstrapCameraKit(DEBUG ? {apiToken: chave, logger: 'console'} : {apiToken: chave})
     }
     if (!sessao) {
       sessao = await cameraKit.createSession({liveRenderTarget: canvas})

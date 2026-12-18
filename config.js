@@ -5,8 +5,11 @@
 // Web funciona. Ela só é aceita nos endereços cadastrados em "Trusted Origins".
 
 export const CONFIG = {
-  // Chave de teste: Snap Kit Portal → seu app → Camera Kit → "Staging API Token".
-  apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzk2NzQwNjgzLCJzdWIiOiJkMTRmZWQ4Zi1kOGRkLTRiYTgtOTY4OC0yZDkyMzlmZWRkZGN-U1RBR0lOR34wNjlhNWI0OS00NjQ0LTQzMTYtOGIzNC1jZTc1MzBjMGVhZjgifQ.9Gk-JqLNJ3gawZ2eAXwUogW8hl4RvaiCUpt0GymU2GY',
+  // Chave de produção (app Caju aprovado). Snap Kit Portal → Caju → Camera Kit → "Production API Token".
+  apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzU2ODk5Njc1LCJzdWIiOiI4ZjU3N2ZmYy0yZjcwLTRkZDYtYWM3YS1iOTFmNGVlNTg0YTN-UFJPRFVDVElPTn42MzA3ZGM5Yy1iNjM4LTQ3OGItOTYxNi0wZTc4YzMxOTYxOWEifQ.PI029lSDPeC1upcWlorZMK7KaayvFUouBcSzJ7cPngU',
+
+  // Chave de teste (Staging), usada só com ?staging no endereço.
+  apiTokenStaging: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzk2NzQwNjgzLCJzdWIiOiJkMTRmZWQ4Zi1kOGRkLTRiYTgtOTY4OC0yZDkyMzlmZWRkZGN-U1RBR0lOR34wNjlhNWI0OS00NjQ0LTQzMTYtOGIzNC1jZTc1MzBjMGVhZjgifQ.9Gk-JqLNJ3gawZ2eAXwUogW8hl4RvaiCUpt0GymU2GY',
 
   // ID do grupo de lentes: portal do Camera Kit → Lens Scheduler → seu grupo.
   // Grupo "XR_GOVSC" (Lens Scheduler), com as 5 lentes da apresentação. Antigo: TESTE 79b83b9b-07b5-4f40-b82f-11581c74615a

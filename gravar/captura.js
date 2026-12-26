@@ -26,8 +26,7 @@ const OBRAS = {
 const DURACAO_MAXIMA = 30000
 const DURACAO_MINIMA = 1000
 const TEMPO_PARA_SEGURAR = 300 // a partir daqui o toque vira vídeo
-const LADO_MENOR = 720 // saída 720x1280 (9:16), o formato dos Stories
-const LADO_MAIOR = 1280
+const LADO_MENOR = 720 // o outro lado segue a proporção da tela
 const QUADROS = 30
 const TAXA = 6000000
 const FORMATOS = [
@@ -221,17 +220,21 @@ function criarAssinatura(largura, altura) {
 }
 
 function criarQuadro() {
-  const emPe = canvasAR.clientHeight >= canvasAR.clientWidth
+  // Mesma proporção da tela: as lentes têm botões perto das bordas, e um corte
+  // para 9:16 exato os tiraria do vídeo. Dimensões pares, exigência do H.264.
+  const l = canvasAR.clientWidth
+  const a = canvasAR.clientHeight
+  const escala = LADO_MENOR / Math.min(l, a)
   const quadro = document.createElement('canvas')
-  quadro.width = emPe ? LADO_MENOR : LADO_MAIOR
-  quadro.height = emPe ? LADO_MAIOR : LADO_MENOR
+  quadro.width = Math.round((l * escala) / 2) * 2
+  quadro.height = Math.round((a * escala) / 2) * 2
   const ctx = quadro.getContext('2d', {alpha: false})
   const assinatura = criarAssinatura(quadro.width, quadro.height)
   const desenhar = (imagem) => {
     const l = imagem.videoWidth || imagem.width
     const a = imagem.videoHeight || imagem.height
     if (!l || !a) return
-    // Preenche o 9:16 cortando a sobra igualmente dos dois lados
+    // Cobre o quadro, como o object-fit: cover do canvas na tela
     const escala = Math.max(quadro.width / l, quadro.height / a)
     const w = l * escala
     const h = a * escala

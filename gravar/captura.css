@@ -30,6 +30,52 @@
   display: none;
 }
 
+.captura-tempo {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #c4271e;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.captura-tempo[hidden],
+.captura-modos[hidden] {
+  display: none;
+}
+
+.captura-modos {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(8, 14, 28, 0.75);
+  pointer-events: auto;
+}
+
+.captura-modos button {
+  min-width: 72px;
+  min-height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.captura-modos button[aria-pressed='true'] {
+  background: #fff;
+  color: #06142a;
+  font-weight: 700;
+}
+
+/* Gravando, a tela fica livre para a lente: some tudo, menos o tempo e o botão */
+.gravando .captura-modos {
+  display: none;
+}
+
 .captura-botao {
   position: relative;
   width: 80px;
@@ -86,9 +132,13 @@
   opacity: 1;
 }
 
+.captura-botao[data-modo='video'] .miolo {
+  fill: #ff3b30;
+}
+
 .gravando .captura-botao .miolo {
   fill: #ff3b30;
-  transform: scale(0.6);
+  transform: scale(0.5);
 }
 
 /* Trocar de lente no meio da gravação interromperia o vídeo */

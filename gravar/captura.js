@@ -1,6 +1,8 @@
 // Botão de foto e vídeo da experiência, com prévia e compartilhamento.
 //
-// Toque = foto. Segurar = vídeo de até 15 s, sem som.
+// Seletor Foto | Vídeo. Em Vídeo, um toque começa e outro para, para a pessoa
+// ficar com as mãos livres e interagir com a lente enquanto grava (até 30 s, sem
+// som). Em Foto, segurar o botão também grava, até soltar.
 // Tudo é feito no próprio aparelho: nada é enviado para servidor.
 //
 // Não depende do app.js: observa a página (canvas #ar, tela #inicio e o ?lente=
@@ -21,7 +23,7 @@ const OBRAS = {
 
 // ---------- ajustes ----------
 
-const DURACAO_MAXIMA = 15000
+const DURACAO_MAXIMA = 30000
 const DURACAO_MINIMA = 1000
 const TEMPO_PARA_SEGURAR = 300 // a partir daqui o toque vira vídeo
 const LADO_MENOR = 720 // saída 720x1280 (9:16), o formato dos Stories
@@ -36,6 +38,8 @@ const FORMATOS = [
   'video/webm;codecs=vp8',
   'video/webm',
 ]
+
+let ocupado = false // capturando ou preparando o arquivo
 
 const canvasAR = document.getElementById('ar')
 const telaInicial = document.getElementById('inicio')
@@ -55,6 +59,11 @@ barra.className = 'captura'
 barra.hidden = true
 barra.innerHTML = `
   <p class="captura-dica" role="status"></p>
+  <p class="captura-tempo" role="timer" hidden></p>
+  <div class="captura-modos" role="group" aria-label="Modo de captura">
+    <button type="button" data-modo="foto">Foto</button>
+    <button type="button" data-modo="video">Vídeo</button>
+  </div>
   <button type="button" class="captura-botao">
     <svg viewBox="0 0 80 80" aria-hidden="true">
       <circle class="aro" cx="40" cy="40" r="36"/>
@@ -82,6 +91,8 @@ document.body.append(barra, previa)
 
 const botao = barra.querySelector('.captura-botao')
 const dica = barra.querySelector('.captura-dica')
+const relogio = barra.querySelector('.captura-tempo')
+const modos = barra.querySelector('.captura-modos')
 const anel = barra.querySelector('.tempo')
 const midia = previa.querySelector('.previa-midia')
 const dicaPrevia = previa.querySelector('.previa-dica')
@@ -92,14 +103,31 @@ const botaoCompartilhar = previa.querySelector('[data-acao=compartilhar]')
 anel.style.strokeDasharray = COMPRIMENTO
 anel.style.strokeDashoffset = COMPRIMENTO
 
-const DICA_INICIAL = formatoVideo ? 'Toque para foto, segure para vídeo' : 'Toque para tirar uma foto'
-botao.setAttribute('aria-label', DICA_INICIAL)
-
 function mostrarDica(texto) {
   dica.textContent = texto || ''
   dica.hidden = !texto
 }
-mostrarDica(DICA_INICIAL)
+
+function mostrarTempo(ms) {
+  const segundos = Math.min(Math.floor(ms / 1000), DURACAO_MAXIMA / 1000)
+  const texto = '0:' + String(segundos).padStart(2, '0') + ' / 0:' + DURACAO_MAXIMA / 1000
+  if (relogio.textContent !== texto) relogio.textContent = texto
+}
+
+let modo = 'foto'
+function escolherModo(novo) {
+  modo = novo
+  modos.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modo === modo)))
+  botao.dataset.modo = modo
+  botao.setAttribute('aria-label', modo === 'foto' ? 'Tirar foto' : 'Gravar vídeo')
+  mostrarDica(modo === 'foto' ? 'Toque para tirar a foto' : 'Toque para gravar e interaja à vontade')
+}
+modos.hidden = !formatoVideo
+modos.addEventListener('click', (e) => {
+  const escolhido = e.target.closest('button')
+  if (escolhido && !ocupado) escolherModo(escolhido.dataset.modo)
+})
+escolherModo('foto')
 
 // O botão aparece quando a primeira lente abre (o app.js esconde a tela inicial)
 function atualizarVisibilidade() {
@@ -259,6 +287,7 @@ async function gravarVideo(sinal) {
     const passo = () => {
       const tempo = performance.now() - inicio
       desenhar(fonte.imagem)
+      mostrarTempo(tempo)
       anel.style.strokeDashoffset = COMPRIMENTO * (1 - Math.min(tempo / DURACAO_MAXIMA, 1))
       const acabou = tempo >= DURACAO_MAXIMA || (sinal.parar && tempo >= DURACAO_MINIMA) || document.hidden
       if (acabou) {
@@ -407,9 +436,14 @@ previa.addEventListener('keydown', (e) => {
 
 // ---------- botão ----------
 
-let ocupado = false
 let espera = 0
-let gravacao = null // {parar: boolean} enquanto grava
+let gravacao = null // {parar, segurando} enquanto grava
+
+function sairDaGravacao() {
+  document.body.classList.remove('gravando')
+  relogio.hidden = true
+  botao.setAttribute('aria-label', modo === 'foto' ? 'Tirar foto' : 'Gravar vídeo')
+}
 
 async function capturar(tarefa) {
   if (ocupado) return
@@ -421,7 +455,7 @@ async function capturar(tarefa) {
     falhou = true
     console.error('[captura]', erro)
   } finally {
-    document.body.classList.remove('gravando')
+    sairDaGravacao()
     anel.style.strokeDashoffset = COMPRIMENTO
     gravacao = null
     botao.disabled = false
@@ -438,50 +472,52 @@ function foto() {
   })
 }
 
-function video() {
+function video(segurando) {
   capturar(async () => {
-    const sinal = {parar: false}
+    const sinal = {parar: false, segurando}
     gravacao = sinal
     document.body.classList.add('gravando')
-    mostrarDica('Solte para terminar')
+    botao.setAttribute('aria-label', 'Parar a gravação')
+    mostrarDica(segurando ? 'Solte para terminar' : '')
+    mostrarTempo(0)
+    relogio.hidden = false
     const bruto = await gravarVideo(sinal)
-    document.body.classList.remove('gravando')
+    sairDaGravacao()
     botao.disabled = true
     mostrarDica('Preparando o vídeo…')
     return prepararVideo(bruto)
   })
 }
 
+function acionar() {
+  if (gravacao) gravacao.parar = true
+  else if (modo === 'video') video(false)
+  else foto()
+}
+
+let pressionado = false // o toque atual começou no botão
+
 botao.addEventListener('pointerdown', (e) => {
-  if (ocupado || e.button !== 0) return
+  if (e.button !== 0 || (ocupado && !gravacao)) return
+  pressionado = true
   botao.setPointerCapture(e.pointerId)
-  if (!formatoVideo) return
+  if (gravacao || modo !== 'foto' || !formatoVideo) return
   clearTimeout(espera)
-  espera = setTimeout(() => {
-    espera = 0
-    video()
-  }, TEMPO_PARA_SEGURAR)
+  espera = setTimeout(() => video(true), TEMPO_PARA_SEGURAR)
 })
 
 function soltar(e) {
-  if (gravacao) {
-    gravacao.parar = true
-    return
-  }
-  if (!formatoVideo) {
-    if (e.type === 'pointerup') foto()
-    return
-  }
-  if (!espera) return
+  if (!pressionado) return
+  pressionado = false
   clearTimeout(espera)
-  espera = 0
-  if (e.type === 'pointerup') foto()
+  if (gravacao && gravacao.segurando) gravacao.parar = true
+  else if (e.type === 'pointerup') acionar()
 }
 botao.addEventListener('pointerup', soltar)
 botao.addEventListener('pointercancel', soltar)
 
-// Teclado e leitores de tela: o clique sem ponteiro tira foto
+// Teclado e leitores de tela: clique sem ponteiro
 botao.addEventListener('click', (e) => {
-  if (e.detail === 0 && !gravacao) foto()
+  if (e.detail === 0) acionar()
 })
 botao.addEventListener('contextmenu', (e) => e.preventDefault())

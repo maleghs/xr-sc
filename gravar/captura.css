@@ -1,0 +1,181 @@
+/* Botão de foto e vídeo, e a tela de prévia */
+
+.captura {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 100px);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.captura[hidden] {
+  display: none;
+}
+
+.captura-dica {
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(8, 14, 28, 0.75);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.captura-dica[hidden] {
+  display: none;
+}
+
+.captura-botao {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.captura-botao:focus-visible {
+  outline: 3px solid #5fa8ff;
+  outline-offset: 2px;
+}
+
+.captura-botao svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.captura-botao .aro {
+  fill: rgba(0, 0, 0, 0.15);
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.captura-botao .tempo {
+  fill: none;
+  stroke: #ff3b30;
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.captura-botao .miolo {
+  fill: #fff;
+  transform-origin: 40px 40px;
+  transition: transform 0.15s, fill 0.15s;
+}
+
+.captura-botao:disabled {
+  opacity: 0.6;
+}
+
+.gravando .captura-botao .tempo {
+  opacity: 1;
+}
+
+.gravando .captura-botao .miolo {
+  fill: #ff3b30;
+  transform: scale(0.6);
+}
+
+/* Trocar de lente no meio da gravação interromperia o vídeo */
+.gravando .lentes {
+  visibility: hidden;
+}
+
+.captura-fonte {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 2px;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.previa {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+  background: #050b16;
+}
+
+.previa[hidden] {
+  display: none;
+}
+
+.previa-midia {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.previa-midia img,
+.previa-midia video {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 16px;
+}
+
+.previa-dica {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.previa-dica:empty {
+  display: none;
+}
+
+.previa-botoes {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.previa-botoes button {
+  flex: 1;
+  min-height: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.previa-botoes button[hidden] {
+  display: none;
+}
+
+.previa-botoes .principal {
+  flex: 1.5;
+  background: #5fa8ff;
+  color: #06142a;
+  font-weight: 700;
+}

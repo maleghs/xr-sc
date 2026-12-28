@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#A1C84D">
+  <meta name="robots" content="noindex">
+  <title>Realidade aumentada</title>
+  <link rel="stylesheet" href="../estilo.css?v=2">
+  <link rel="stylesheet" href="../gravar/captura.css?v=2">
+  <link rel="preload" href="montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="marca.css?v=1">
+</head>
+<body data-marca="govsc">
+  <!-- Página de TESTE com o visual do manual de marca do GovSC. Usa o mesmo código
+       da página gravar/; só marca.css, a fonte e o título desenhado são daqui. -->
+  <canvas id="ar"></canvas>
+
+  <section id="inicio" class="inicio">
+    <div class="caixa">
+      <!-- Título em cartela, como nos posts do manual (p. 24). Se mudar o nome em
+           config.js, mudar aqui também. -->
+      <svg class="cartela-titulo" viewBox="0 0 374 266" aria-hidden="true">
+        <defs><g id="titulo-linhas"><text x="24" y="76" font-size="84" font-weight="900">XR</text><text x="24" y="142" font-size="64" font-weight="800">Santa</text><text x="24" y="204" font-size="64" font-weight="800">Catarina</text></g></defs>
+        <g class="cartela-fundo"><use href="#titulo-linhas" x="0" y="0"/><use href="#titulo-linhas" x="4" y="4"/><use href="#titulo-linhas" x="8" y="8"/><use href="#titulo-linhas" x="12" y="12"/><use href="#titulo-linhas" x="16" y="16"/><use href="#titulo-linhas" x="20" y="20"/><use href="#titulo-linhas" x="24" y="24"/><use href="#titulo-linhas" x="28" y="28"/><use href="#titulo-linhas" x="32" y="32"/></g>
+        <text x="24" y="76" font-size="84" font-weight="900" fill="#A1C84D">XR</text><text x="24" y="142" font-size="64" font-weight="800" fill="#fff">Santa</text><text x="24" y="204" font-size="64" font-weight="800" fill="#fff">Catarina</text>
+      </svg>
+      <h1 id="titulo">Realidade aumentada</h1>
+      <p class="sub">Aponte a câmera traseira para a carta depois de abrir.</p>
+      <button id="comecar" type="button">Abrir a câmera</button>
+      <p class="nota">No iPhone use o Safari; no Android, o Chrome. Permita o acesso à câmera quando o navegador pedir.</p>
+    </div>
+  </section>
+
+  <div id="status" class="status" hidden></div>
+
+  <nav id="lentes" class="lentes" hidden aria-label="Escolher lente"></nav>
+
+  <div id="aviso" class="aviso" role="alert" hidden>
+    <p class="texto"></p>
+    <p class="detalhe"></p>
+    <div class="botoes">
+      <button type="button" id="aviso-fechar">Fechar</button>
+      <button type="button" id="aviso-recarregar">Recarregar</button>
+    </div>
+  </div>
+
+  <pre id="registro" class="registro" hidden></pre>
+
+  <script type="module" src="../gravar/captura.js?v=4"></script>
+  <script type="module" src="../app.js?v=6"></script>
+  <script type="module">
+    // Mantém a lente escolhida visível na fileira de miniaturas
+    const fila = document.getElementById('lentes')
+    new MutationObserver(() => {
+      const atual = fila.querySelector('.atual')
+      if (atual) fila.scrollTo({left: atual.offsetLeft - (fila.clientWidth - atual.offsetWidth) / 2, behavior: 'smooth'})
+    }).observe(fila, {subtree: true, attributeFilter: ['class']})
+  </script>
+</body>
+</html>

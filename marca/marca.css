@@ -1,0 +1,295 @@
+/* Visual do Manual de Marca do Governo de Santa Catarina.
+   Carregado depois de estilo.css e captura.css; só troca a aparência.
+   Cores: padrão cromático (p. 15), menos --verde-escuro, tirado do fundo da
+   contracapa (p. 56). Fonte: Montserrat, a das placas de identificação (p. 28).
+   Cartelas: posts de redes sociais (p. 24). */
+
+@font-face {
+  font-family: Montserrat;
+  src: url(montserrat.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --preto: #231f20;
+  --vermelho: #ed1c24;
+  --verde-claro: #a1c84d;
+  --amarelo: #fcee21;
+  --verde-escuro: #006733;
+}
+
+html,
+body {
+  font-family: Montserrat, sans-serif;
+  font-weight: 500;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+/* ---------- abertura ---------- */
+
+.inicio {
+  color: var(--preto);
+  /* Círculos que se tocam, o fundo usado nos posts */
+  background: var(--verde-claro)
+    radial-gradient(circle closest-side, rgba(255, 255, 255, 0.16) 99%, transparent) 50% 50% / 132px 132px;
+}
+
+.caixa {
+  width: 100%;
+  text-align: left;
+}
+
+.cartela-titulo {
+  display: block;
+  width: calc(100% + 16px);
+  margin: 0 -8px 20px;
+  overflow: visible;
+  font-family: Montserrat, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.cartela-fundo {
+  fill: var(--verde-escuro);
+  stroke: var(--verde-escuro);
+  stroke-width: 28;
+  stroke-linejoin: round;
+}
+
+/* O título visível é a cartela; este fica para leitores de tela */
+.caixa h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.sub {
+  margin: 0 0 24px;
+  font-size: 19px;
+  font-weight: 700;
+  opacity: 1;
+}
+
+#comecar {
+  width: 100%;
+  min-height: 60px;
+  color: #fff;
+  background: var(--preto);
+  border-radius: 14px;
+}
+
+.inicio :focus-visible {
+  outline-color: var(--verde-escuro);
+}
+
+.nota {
+  margin-top: 20px;
+  font-size: 14px;
+  opacity: 1;
+}
+
+/* ---------- cartelas sobre a câmera ---------- */
+
+.status,
+.captura-dica {
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--verde-escuro);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.captura {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 114px);
+}
+
+.captura-tempo {
+  border-radius: 12px;
+  background: var(--vermelho);
+}
+
+.captura-modos {
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--preto);
+}
+
+.captura-modos button {
+  min-width: 80px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.captura-modos button[aria-pressed='true'] {
+  color: var(--preto);
+  background: var(--verde-claro);
+}
+
+.captura-botao:focus-visible {
+  outline-color: var(--amarelo);
+}
+
+.captura-botao .tempo {
+  stroke: var(--vermelho);
+}
+
+.captura-botao[data-modo='video'] .miolo,
+.gravando .captura-botao .miolo {
+  fill: var(--vermelho);
+}
+
+/* ---------- lentes ---------- */
+
+.lentes {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  scrollbar-width: none;
+}
+
+.lentes::-webkit-scrollbar {
+  display: none;
+}
+
+/* Centraliza quando cabem todas, sem cortar a primeira quando não cabem */
+.lentes button:first-child {
+  margin-left: auto;
+}
+
+.lentes button:last-child {
+  margin-right: auto;
+}
+
+.lentes button {
+  width: 76px;
+  padding-top: 3px;
+  font-weight: 700;
+}
+
+.lentes img,
+.lentes .sem-icone {
+  border-color: #fff;
+  background: #fff;
+}
+
+.lentes button.atual img,
+.lentes button.atual .sem-icone {
+  border-color: var(--verde-claro);
+  box-shadow: 0 0 0 3px var(--verde-escuro);
+}
+
+.lentes span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 32px;
+  padding: 2px 3px;
+  white-space: normal;
+  line-height: 14px;
+}
+
+.lentes button.atual span {
+  min-height: 0;
+  margin-top: 7px;
+  border-radius: 7px;
+  background: var(--verde-escuro);
+  text-shadow: none;
+}
+
+/* ---------- aviso ---------- */
+
+.aviso {
+  color: var(--preto);
+  background: #fff;
+  border: 0;
+  border-top: 8px solid var(--vermelho);
+  border-radius: 14px;
+}
+
+.aviso .detalhe {
+  opacity: 1;
+}
+
+.aviso button {
+  min-height: 44px;
+  color: var(--preto);
+  background: none;
+  border: 2px solid var(--preto);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.aviso #aviso-recarregar {
+  color: #fff;
+  background: var(--preto);
+}
+
+/* ---------- prévia: preto, faixa verde e branco, como nas placas (p. 43) ---------- */
+
+.previa {
+  gap: 0;
+  padding: 0;
+  color: var(--preto);
+  background: #fff;
+}
+
+.previa-midia {
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px 16px;
+  background: var(--preto);
+  border-bottom: 8px solid var(--verde-claro);
+}
+
+.previa-midia img,
+.previa-midia video {
+  border-radius: 12px;
+}
+
+.previa-dica {
+  padding: 16px 16px 0;
+  font-weight: 600;
+}
+
+.previa-botoes {
+  padding: 16px 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.previa-botoes button {
+  color: var(--preto);
+  background: none;
+  border: 2px solid var(--preto);
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.previa-botoes .principal {
+  flex: 1.6;
+  color: #fff;
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+}
+
+/* Celular deitado: título ao lado do texto */
+@media (orientation: landscape) and (max-height: 500px) {
+  .caixa {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    align-content: center;
+    max-width: 720px;
+  }
+
+  .cartela-titulo {
+    grid-row: 1 / span 3;
+    align-self: center;
+    margin: 0;
+    width: 100%;
+  }
+}

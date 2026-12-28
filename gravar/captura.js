@@ -178,12 +178,46 @@ function nomeDaObra() {
   return OBRAS[id] || (doCarrossel && doCarrossel.textContent) || ''
 }
 
-function textoQueCabe(ctx, texto, tamanho, peso, largura) {
+const FONTE_PADRAO = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+
+function textoQueCabe(ctx, texto, tamanho, peso, largura, fonte = FONTE_PADRAO) {
   let t = tamanho
   do {
-    ctx.font = `${peso} ${t}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`
+    ctx.font = `${peso} ${t}px ${fonte}`
     t -= 1
   } while (ctx.measureText(texto).width > largura && t > 14)
+}
+
+// Versão com a marca do GovSC: textos em cartela, como nos posts do manual.
+// Usada quando a página tem <body data-marca="govsc">.
+function criarAssinaturaGovSC(largura, altura) {
+  const c = document.createElement('canvas')
+  c.width = largura
+  c.height = altura
+  const ctx = c.getContext('2d')
+  const margem = 56
+  const util = largura - 2 * margem
+  const base = altura > largura ? altura * 0.84 : altura - 48
+  const linhas = [{texto: MARCA + ' · ' + ENDERECO, tamanho: 26, peso: 600, y: base + 4, contorno: 38}]
+  const obra = nomeDaObra()
+  if (obra) linhas.unshift({texto: obra, tamanho: 46, peso: 800, y: base - 48, contorno: 40})
+  ctx.textBaseline = 'alphabetic'
+  ctx.lineJoin = 'round'
+  // Primeiro todas as cartelas, depois os textos, para uma não cobrir a outra
+  for (const passo of ['cartela', 'texto']) {
+    for (const l of linhas) {
+      textoQueCabe(ctx, l.texto, l.tamanho, l.peso, util, 'Montserrat, sans-serif')
+      if (passo === 'cartela') {
+        ctx.strokeStyle = '#006733'
+        ctx.lineWidth = l.contorno
+        ctx.strokeText(l.texto, margem, l.y)
+      } else {
+        ctx.fillStyle = '#fff'
+        ctx.fillText(l.texto, margem, l.y)
+      }
+    }
+  }
+  return c
 }
 
 // Faixa com a obra, o programa e o endereço. Desenhada uma vez só por captura.
@@ -229,7 +263,8 @@ function criarQuadro() {
   quadro.width = Math.round((l * escala) / 2) * 2
   quadro.height = Math.round((a * escala) / 2) * 2
   const ctx = quadro.getContext('2d', {alpha: false})
-  const assinatura = criarAssinatura(quadro.width, quadro.height)
+  const criar = document.body.dataset.marca === 'govsc' ? criarAssinaturaGovSC : criarAssinatura
+  const assinatura = criar(quadro.width, quadro.height)
   const desenhar = (imagem) => {
     const l = imagem.videoWidth || imagem.width
     const a = imagem.videoHeight || imagem.height

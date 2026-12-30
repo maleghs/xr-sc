@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../estilo.css?v=2">
   <link rel="stylesheet" href="../gravar/captura.css?v=2">
   <link rel="preload" href="montserrat.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="marca.css?v=1">
+  <link rel="stylesheet" href="marca.css?v=2">
 </head>
 <body data-marca="govsc" data-captura="video">
   <!-- Página de TESTE com o visual do manual de marca do GovSC. Usa o mesmo código
@@ -18,14 +18,24 @@
 
   <section id="inicio" class="inicio">
     <div class="caixa">
-      <!-- Título em cartela, como nos posts do manual (p. 24). Se mudar o nome em
-           config.js, mudar aqui também. -->
-      <svg class="cartela-titulo" viewBox="0 0 374 266" aria-hidden="true">
-        <defs><g id="titulo-linhas"><text x="24" y="76" font-size="84" font-weight="900">XR</text><text x="24" y="142" font-size="64" font-weight="800">Santa</text><text x="24" y="204" font-size="64" font-weight="800">Catarina</text></g></defs>
-        <g class="cartela-fundo"><use href="#titulo-linhas" x="0" y="0"/><use href="#titulo-linhas" x="4" y="4"/><use href="#titulo-linhas" x="8" y="8"/><use href="#titulo-linhas" x="12" y="12"/><use href="#titulo-linhas" x="16" y="16"/><use href="#titulo-linhas" x="20" y="20"/><use href="#titulo-linhas" x="24" y="24"/><use href="#titulo-linhas" x="28" y="28"/><use href="#titulo-linhas" x="32" y="32"/></g>
-        <text x="24" y="76" font-size="84" font-weight="900" fill="#A1C84D">XR</text><text x="24" y="142" font-size="64" font-weight="800" fill="#fff">Santa</text><text x="24" y="204" font-size="64" font-weight="800" fill="#fff">Catarina</text>
-      </svg>
-      <h1 id="titulo">Realidade aumentada</h1>
+      <!-- Título em cartela, como nos posts do manual (p. 24). O nome do config.js
+           não aparece aqui: o app.js escreve em #titulo, que fica escondido. -->
+      <h1 aria-label="Santa Catarina em Camadas">
+        <svg class="cartela-titulo" viewBox="0 0 422 186" aria-hidden="true">
+          <g class="cartela-fundo">
+            <text x="16" y="62">SANTA</text>
+            <text x="16" y="115">CATARINA</text>
+            <text x="16" y="168">EM CAMADAS</text>
+          </g>
+          <g>
+            <text x="16" y="62" fill="#fff">SANTA</text>
+            <text x="16" y="115" fill="#fff">CATARINA</text>
+            <text x="16" y="168" fill="#A1C84D">EM CAMADAS</text>
+          </g>
+        </svg>
+      </h1>
+      <span id="titulo" hidden></span>
+      <p class="subtitulo">GovSC XR - Experiências em realidade expandida</p>
       <p class="sub">Aponte a câmera traseira para a carta depois de abrir.</p>
       <button id="comecar" type="button">Abrir a câmera</button>
       <p class="nota">No iPhone use o Safari; no Android, o Chrome. Permita o acesso à câmera quando o navegador pedir.</p>

@@ -121,12 +121,15 @@ function escolherModo(novo) {
   botao.setAttribute('aria-label', modo === 'foto' ? 'Tirar foto' : 'Gravar vídeo')
   mostrarDica(modo === 'foto' ? 'Toque para tirar a foto' : 'Toque para gravar e interaja à vontade')
 }
-modos.hidden = !formatoVideo
+// Com <body data-captura="video"> a página só grava vídeo, sem seletor. Aparelho
+// que não grava vídeo continua com a foto, para o botão não ficar sem função.
+const soVideo = document.body.dataset.captura === 'video' && !!formatoVideo
+modos.hidden = !formatoVideo || soVideo
 modos.addEventListener('click', (e) => {
   const escolhido = e.target.closest('button')
   if (escolhido && !ocupado) escolherModo(escolhido.dataset.modo)
 })
-escolherModo('foto')
+escolherModo(soVideo ? 'video' : 'foto')
 
 // O botão aparece quando a primeira lente abre (o app.js esconde a tela inicial)
 function atualizarVisibilidade() {
